@@ -667,4 +667,20 @@ h1 {
         animation: none !important;
     }
 
+   #musicButton {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #ff69b4;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+   }
+
 }
