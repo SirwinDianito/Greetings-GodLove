@@ -320,17 +320,44 @@ startBalloons();
 const bgMusic = document.getElementById("bgMusic");
 const musicButton = document.getElementById("musicButton");
 
-musicButton.addEventListener("click", async () => {
-    if (bgMusic.paused) {
-        try {
-            await bgMusic.play();
-            musicButton.textContent = "🔇 Stop Music";
-        } catch (error) {
-            musicButton.textContent = "🎵 Play Music";
-            console.log("Music playback failed:", error);
-        }
-    } else {
-        bgMusic.pause();
-        musicButton.textContent = "🎵 Play Music";
+document.addEventListener("DOMContentLoaded", function () {
+
+    const bgMusic = document.getElementById("bgMusic");
+    const musicButton = document.getElementById("musicButton");
+
+    if (!bgMusic || !musicButton) {
+        console.error("Music elements not found!");
+        return;
     }
+
+    musicButton.addEventListener("click", async function (event) {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (bgMusic.paused) {
+
+            try {
+                await bgMusic.play();
+
+                musicButton.textContent = "🔇 Stop Music";
+
+            } catch (error) {
+
+                console.error("Music playback error:", error);
+
+                alert("Music failed to play. Please check your MP3 file.");
+
+            }
+
+        } else {
+
+            bgMusic.pause();
+            musicButton.textContent = "🎵 Play Music";
+
+        }
+
+    });
+
+});
 });
