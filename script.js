@@ -316,3 +316,21 @@ if (replayButton) {
 ===================================== */
 
 startBalloons();
+
+const bgMusic = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
+
+musicButton.addEventListener("click", async () => {
+    if (bgMusic.paused) {
+        try {
+            await bgMusic.play();
+            musicButton.textContent = "🔇 Stop Music";
+        } catch (error) {
+            musicButton.textContent = "🎵 Play Music";
+            console.log("Music playback failed:", error);
+        }
+    } else {
+        bgMusic.pause();
+        musicButton.textContent = "🎵 Play Music";
+    }
+});
