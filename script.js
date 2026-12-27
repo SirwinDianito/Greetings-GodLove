@@ -1,363 +1,172 @@
 
-/* =====================================
-   INITIAL ELEMENTS
-===================================== */
-
-const card = document.getElementById("birthdayCard");
-
-const container = document.getElementById("balloonContainer");
-
+const balloonContainer = document.getElementById("balloonContainer");
 const replayButton = document.getElementById("replayButton");
-
-
-/* =====================================
-   BALLOON COLORS
-===================================== */
+const musicButton = document.getElementById("musicButton");
+const bgMusic = document.getElementById("bgMusic");
+const starsContainer = document.getElementById("stars");
 
 const colors = [
-    "#ffffff",
-    "#40e7eb",
-    "#ff7eb9",
-    "#ffd34f",
-    "#a78bfa",
-    "#ff8b8b",
-    "#80ed99",
-    "#ffa76b"
+    "#ff5c8a",
+    "#ffbd59",
+    "#8c7bff",
+    "#5ce1e6",
+    "#ff80bf",
+    "#a8e063",
+    "#d18cff"
 ];
 
+let balloonInterval = null;
+let initialTimeouts = [];
+let musicIsPlaying = false;
 
-/* =====================================
-   CREATE RANDOM BALLOON
-===================================== */
+// CREATE STARS
+function createStars() {
+    starsContainer.innerHTML = "";
 
+    for (let i = 0; i < 55; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.width = (Math.random() * 3 + 1) + "px";
+        star.style.height = star.style.width;
+        star.style.animationDelay = Math.random() * 3 + "s";
+
+        starsContainer.appendChild(star);
+    }
+}
+
+// CREATE BALLOON
 function createBalloon() {
+    const balloon = document.createElement("div");
+    balloon.className = "balloon";
 
-    const balloon = document.createElement("button");
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const size = Math.floor(Math.random() * 18 + 25);
+    const duration = Math.random() * 7 + 9;
+    const randomLeft = Math.random() * 88 + 6;
+    const drift = (Math.random() * 100 - 50);
 
-    balloon.type = "button";
+    balloon.style.setProperty("--balloon-color", color);
+    balloon.style.setProperty("--size", size + "px");
+    balloon.style.setProperty("--duration", duration + "s");
+    balloon.style.setProperty("--drift", drift + "px");
+    balloon.style.left = randomLeft + "%";
 
-    balloon.classList.add("balloon");
-
-    balloon.setAttribute(
-        "aria-label",
-        "Pop balloon"
-    );
-
-
-    /* RANDOM STARTING POSITION */
-
-    const randomX = Math.random() * 90 + 5;
-
-    balloon.style.left = randomX + "%";
-
-    balloon.style.bottom = "-70px";
-
-
-    /* RANDOM COLOR */
-
-    const color =
-        colors[Math.floor(Math.random() * colors.length)];
-
-    balloon.style.setProperty(
-        "--balloon-color",
-        color
-    );
-
-
-    /* RANDOM SPEED */
-
-    const duration = 8 + Math.random() * 7;
-
-    balloon.style.setProperty(
-        "--duration",
-        duration + "s"
-    );
-
-
-    /* RANDOM SIZE */
-
-    const size = 24 + Math.random() * 12;
-
-    balloon.style.width = size + "px";
-
-    balloon.style.height = size * 1.35 + "px";
-
-
-    /* RANDOM HORIZONTAL MOVEMENT */
-
-    const drift = (Math.random() - 0.5) * 100;
-
-    balloon.style.setProperty(
-        "--drift",
-        drift + "px"
-    );
-
-
-    /* BALLOON STRING */
-
-    const string = document.createElement("span");
-
-    string.classList.add("string");
-
+    const string = document.createElement("div");
+    string.className = "balloon-string";
     balloon.appendChild(string);
 
+    balloon.addEventListener("click", function () {
+        if (balloon.classList.contains("popping")) return;
 
-    /* ADD TO SCREEN */
-
-    container.appendChild(balloon);
-
-
-    /* =================================
-       CLICK TO POP
-    ================================= */
-
-    balloon.addEventListener("click", function(event) {
-
-        event.stopPropagation();
-
-        if (balloon.classList.contains("popped")) {
-            return;
-        }
-
-
-        /* GET BALLOON POSITION */
-
-        const rect = balloon.getBoundingClientRect();
-
-        const cardRect = card.getBoundingClientRect();
-
-        const x =
-            rect.left - cardRect.left + rect.width / 2;
-
-        const y =
-            rect.top - cardRect.top + rect.height / 2;
-
-
-        /* CREATE POP PARTICLES */
-
-        createParticles(x, y, color);
-
-
-        /* POP BALLOON */
-
-        balloon.classList.add("popped");
-
-
-        /* REMOVE AFTER POP */
+        createParticles(balloon, color);
+        balloon.classList.add("popping");
 
         setTimeout(() => {
-
             balloon.remove();
-
         }, 300);
-
     });
 
-
-    /* =================================
-       REMOVE WHEN REACHING TOP
-    ================================= */
-
-    balloon.addEventListener("animationend", function(event) {
-
+    balloon.addEventListener("animationend", function (event) {
         if (event.animationName === "balloon-rise") {
-
             balloon.remove();
-
         }
-
     });
 
+    balloonContainer.appendChild(balloon);
 }
 
+// POP PARTICLES
+function createParticles(balloon, color) {
+    const rect = balloon.getBoundingClientRect();
+    const parentRect = balloonContainer.getBoundingClientRect();
 
-/* =====================================
-   CREATE POP PARTICLES
-===================================== */
+    const centerX = rect.left - parentRect.left + rect.width / 2;
+    const centerY = rect.top - parentRect.top + rect.height / 2;
 
-function createParticles(x, y, color) {
-
-    const particleCount = 14;
-
-    for (let i = 0; i < particleCount; i++) {
-
-        const particle = document.createElement("span");
-
-        particle.classList.add("pop-particle");
-
-
-        /* RANDOM DIRECTION */
-
-        const angle =
-            (Math.PI * 2 * i) / particleCount;
-
-        const distance =
-            25 + Math.random() * 35;
-
-        const moveX =
-            Math.cos(angle) * distance;
-
-        const moveY =
-            Math.sin(angle) * distance;
-
-
-        /* PARTICLE POSITION */
-
-        particle.style.left = x + "px";
-
-        particle.style.top = y + "px";
+    for (let i = 0; i < 12; i++) {
+        const particle = document.createElement("div");
+        particle.className = "particle";
 
         particle.style.background = color;
+        particle.style.left = centerX + "px";
+        particle.style.top = centerY + "px";
 
+        particle.style.setProperty("--x", (Math.random() * 120 - 60) + "px");
+        particle.style.setProperty("--y", (Math.random() * 120 - 60) + "px");
 
-        /* PARTICLE MOVEMENT */
+        balloonContainer.appendChild(particle);
 
-        particle.style.setProperty(
-            "--move-x",
-            moveX + "px"
-        );
-
-        particle.style.setProperty(
-            "--move-y",
-            moveY + "px"
-        );
-
-
-        /* ADD PARTICLE */
-
-        container.appendChild(particle);
-
-
-        /* REMOVE PARTICLE */
-
-        setTimeout(() => {
-
-            particle.remove();
-
-        }, 650);
-
+        setTimeout(() => particle.remove(), 650);
     }
-
 }
 
-
-/* =====================================
-   AUTOMATIC BALLOON GENERATOR
-===================================== */
-
-let balloonSpawner;
-
-
-/* CREATE INITIAL BALLOONS */
-
+// START BALLOONS
 function startBalloons() {
+    stopBalloons();
 
-    // Initial balloons appear with short delays
+    balloonContainer.innerHTML = "";
 
     for (let i = 0; i < 5; i++) {
-
-        setTimeout(() => {
-
+        const timeout = setTimeout(() => {
             createBalloon();
-
         }, i * 700);
 
+        initialTimeouts.push(timeout);
     }
 
-
-    // Continuously spawn new balloons
-
-    balloonSpawner = setInterval(() => {
-
+    balloonInterval = setInterval(() => {
         createBalloon();
-
     }, 1200);
-
 }
 
-
-/* =====================================
-   REPLAY ANIMATION
-===================================== */
-
-function replayAnimation() {
-
-    // Stop previous generator
-
-    clearInterval(balloonSpawner);
-
-    // Remove existing balloons and particles
-
-    container.innerHTML = "";
-
-    // Restart balloon generation
-
-    startBalloons();
-
-}
-
-
-/* =====================================
-   REPLAY BUTTON EVENT
-===================================== */
-
-if (replayButton) {
-
-    replayButton.addEventListener(
-        "click",
-        replayAnimation
-    );
-
-}
-
-
-/* =====================================
-   START ANIMATION
-===================================== */
-
-startBalloons();
-
-const bgMusic = document.getElementById("bgMusic");
-const musicButton = document.getElementById("musicButton");
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const bgMusic = document.getElementById("bgMusic");
-    const musicButton = document.getElementById("musicButton");
-
-    if (!bgMusic || !musicButton) {
-        console.error("Music elements not found!");
-        return;
+// STOP BALLOONS
+function stopBalloons() {
+    if (balloonInterval) {
+        clearInterval(balloonInterval);
+        balloonInterval = null;
     }
 
-    musicButton.addEventListener("click", async function (event) {
+    initialTimeouts.forEach(timeout => clearTimeout(timeout));
+    initialTimeouts = [];
+}
 
-        event.preventDefault();
-        event.stopPropagation();
+// REPLAY
+function replayAnimation() {
+    stopBalloons();
+    startBalloons();
+}
 
-        if (bgMusic.paused) {
+replayButton.addEventListener("click", replayAnimation);
 
-            try {
-                await bgMusic.play();
+// MUSIC BUTTON
+musicButton.addEventListener("click", async function () {
 
-                musicButton.textContent = "🔇 Stop Music";
+    if (bgMusic.paused) {
+        try {
+            await bgMusic.play();
 
-            } catch (error) {
+            musicIsPlaying = true;
+            musicButton.textContent = "🔇 Stop Music";
 
-                console.error("Music playback error:", error);
+        } catch (error) {
+            console.error("Music playback error:", error);
 
-                alert("Music failed to play. Please check your MP3 file.");
-
-            }
-
-        } else {
-
-            bgMusic.pause();
-            musicButton.textContent = "🎵 Play Music";
-
+            alert(
+                "Hindi ma-play ang music. Check kung tama ang MP3 filename at na-upload ito sa GitHub."
+            );
         }
 
-    });
+    } else {
+        bgMusic.pause();
 
+        musicIsPlaying = false;
+        musicButton.textContent = "🎵 Play Music";
+    }
 });
-});
+
+// INITIALIZE
+createStars();
+startBalloons();
