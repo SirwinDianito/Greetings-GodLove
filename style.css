@@ -1,690 +1,335 @@
 
-/* =====================================
-   GENERAL SETTINGS
-===================================== */
-
 * {
-    box-sizing: border-box;
-}
-
-html, body {
-    width: 100%;
-    min-height: 100%;
     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
     min-height: 100vh;
-    min-height: 100svh;
-
-    display: grid;
-    place-items: center;
-
-    padding: 15px;
-
-    background: #000;
-
-    color: #fff;
-
-    font-family: "Trebuchet MS", Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #080817;
+    font-family: Arial, sans-serif;
+    color: white;
 }
-
-
-/* =====================================
-   BIRTHDAY CARD
-===================================== */
 
 .birthday-card {
     position: relative;
-
-    width: min(100%, 900px);
-
-    aspect-ratio: 1.72 / 1;
-
-    min-height: 300px;
-
-    overflow: hidden;
-
-    isolation: isolate;
-
-    border: 3px solid #fff;
-
-    border-radius: 12px;
-
-    background:
-        radial-gradient(
-            ellipse at 50% 43%,
-            rgba(24, 14, 40, .22),
-            transparent 58%
-        ),
-        #05030d;
-
-    box-shadow:
-        0 0 0 1px rgba(255,255,255,.12),
-        0 0 30px rgba(0,0,0,.4);
-
-    animation: card-appear 1.2s ease both;
-}
-
-
-/* =====================================
-   GREETING
-===================================== */
-
-.greeting {
-    position: absolute;
-
-    z-index: 3;
-
-    left: 50%;
-    top: 28%;
-
-    width: 46%;
-
-    transform: translateX(-50%);
-
-    text-align: center;
-
-    animation: greeting-in 1.5s .25s both;
-}
-
-h1 {
-    margin: 0;
-
-    font-size: clamp(17px, 3.1vw, 29px);
-
-    line-height: 1.2;
-
-    font-weight: 400;
-
-    font-style: italic;
-
-    letter-spacing: -.7px;
-
-    text-shadow:
-        0 0 12px rgba(255,255,255,.12);
-}
-
-.name {
-    margin: 8px 0 0;
-
-    font-size: clamp(10px, 1.5vw, 15px);
-
-    font-style: italic;
-
-    opacity: .9;
-}
-
-
-/* =====================================
-   CAKE
-===================================== */
-
-.cake-wrap {
-    width: clamp(105px, 22%, 175px);
-
-    margin: 0 auto 10px;
-
-    animation: cake-bob 3.2s ease-in-out infinite;
-
-    filter:
-        drop-shadow(0 5px 7px rgba(255,126,71,.14));
-}
-
-.cake {
-    display: block;
-
     width: 100%;
-
-    overflow: visible;
-}
-
-
-/* =====================================
-   CANDLE FLAME
-===================================== */
-
-.flame {
-    transform-origin: 75px 1px;
-
-    animation:
-        flame-flicker .22s ease-in-out infinite alternate;
-}
-
-.flame-core {
-    transform-origin: 76px 1px;
-
-    animation:
-        flame-core .18s ease-in-out infinite alternate;
-}
-
-
-/* =====================================
-   BALLOON CONTAINER
-===================================== */
-
-.balloon-container {
-    position: absolute;
-
-    inset: 0;
-
+    max-width: 500px;
+    height: 100vh;
+    max-height: 850px;
+    min-height: 550px;
     overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 40%, #302052 0%, #17152f 45%, #080817 100%);
+    border-radius: 18px;
+    box-shadow: 0 0 40px rgba(180, 100, 255, 0.2);
+}
 
-    z-index: 5;
-
+.stars {
+    position: absolute;
+    inset: 0;
     pointer-events: none;
 }
 
-
-/* =====================================
-   BALLOON DESIGN
-===================================== */
-
-.balloon {
+.star {
     position: absolute;
-
-    display: block;
-
-    bottom: -70px;
-
-    padding: 0;
-
-    border: none;
-
-    border-radius: 50% 50% 48% 48%;
-
-    background: var(--balloon-color, #fff);
-
-    cursor: pointer;
-
-    pointer-events: auto;
-
-    transform-origin: center bottom;
-
-    box-shadow:
-        inset -5px -4px 8px rgba(0,0,0,.12),
-        inset 4px 3px 8px rgba(255,255,255,.8);
-
-    animation:
-        balloon-rise var(--duration, 10s) linear forwards;
-}
-
-
-/* Balloon Knot */
-
-.balloon::after {
-    content: "";
-
-    position: absolute;
-
-    left: 50%;
-
-    bottom: -5px;
-
-    transform: translateX(-50%);
-
-    border-left: 4px solid transparent;
-
-    border-right: 4px solid transparent;
-
-    border-top:
-        7px solid var(--balloon-color, white);
-}
-
-
-/* Balloon String */
-
-.balloon .string {
-    position: absolute;
-
-    left: 50%;
-
-    top: 100%;
-
-    width: 1px;
-
-    height: 35px;
-
-    background: rgba(255,255,255,.5);
-
-    transform-origin: top;
-
-    animation:
-        string-sway 1.5s ease-in-out infinite alternate;
-}
-
-
-/* =====================================
-   RANDOM BALLOON FLIGHT
-===================================== */
-
-@keyframes balloon-rise {
-
-    0% {
-        transform: translate3d(0, 0, 0) rotate(-5deg);
-    }
-
-    20% {
-        transform:
-            translate3d(
-                calc(var(--drift) * .25),
-                -20vh,
-                0
-            )
-            rotate(5deg);
-    }
-
-    40% {
-        transform:
-            translate3d(
-                calc(var(--drift) * .4),
-                -40vh,
-                0
-            )
-            rotate(-5deg);
-    }
-
-    60% {
-        transform:
-            translate3d(
-                calc(var(--drift) * .6),
-                -60vh,
-                0
-            )
-            rotate(5deg);
-    }
-
-    80% {
-        transform:
-            translate3d(
-                calc(var(--drift) * .8),
-                -80vh,
-                0
-            )
-            rotate(-5deg);
-    }
-
-    100% {
-        transform:
-            translate3d(
-                var(--drift),
-                -115vh,
-                0
-            )
-            rotate(5deg);
-
-        opacity: 1;
-    }
-
-}
-
-
-/* =====================================
-   STRING SWAY
-===================================== */
-
-@keyframes string-sway {
-
-    from {
-        transform: translateX(-50%) rotate(-8deg);
-    }
-
-    to {
-        transform: translateX(-50%) rotate(8deg);
-    }
-
-}
-
-
-/* =====================================
-   POP ANIMATION
-===================================== */
-
-.balloon.popped {
-
-    pointer-events: none;
-
-    animation:
-        balloon-pop .3s ease-out forwards !important;
-
-}
-
-.balloon.popped .string {
-    opacity: 0;
-}
-
-@keyframes balloon-pop {
-
-    0% {
-        transform: scale(1);
-        opacity: 1;
-    }
-
-    35% {
-        transform: scale(1.5);
-        opacity: 1;
-    }
-
-    65% {
-        transform: scale(2);
-        opacity: .7;
-    }
-
-    100% {
-        transform: scale(0);
-        opacity: 0;
-    }
-
-}
-
-
-/* =====================================
-   POP PARTICLES
-===================================== */
-
-.pop-particle {
-    position: absolute;
-
-    width: 6px;
-
-    height: 6px;
-
+    background: white;
     border-radius: 50%;
-
-    pointer-events: none;
-
-    z-index: 10;
-
-    animation:
-        particle-burst .6s ease-out forwards;
-}
-
-@keyframes particle-burst {
-
-    0% {
-        opacity: 1;
-
-        transform:
-            translate(0, 0) scale(1);
-    }
-
-    100% {
-        opacity: 0;
-
-        transform:
-            translate(
-                var(--move-x),
-                var(--move-y)
-            )
-            scale(0);
-    }
-
-}
-
-
-/* =====================================
-   BACKGROUND STARS
-===================================== */
-
-.stars i {
-    position: absolute;
-
-    width: 2px;
-
-    height: 2px;
-
-    border-radius: 50%;
-
-    background: #fff;
-
-    opacity: 0;
-
-    box-shadow:
-        0 0 6px 1px rgba(255,255,255,.7);
-
-    animation:
-        twinkle 3.5s ease-in-out infinite;
-}
-
-.stars i:nth-child(1) {
-    left: 17%;
-    top: 16%;
-    animation-delay: .2s;
-}
-
-.stars i:nth-child(2) {
-    left: 78%;
-    top: 22%;
-    animation-delay: 1.4s;
-}
-
-.stars i:nth-child(3) {
-    left: 23%;
-    top: 75%;
-    animation-delay: 2.1s;
-}
-
-.stars i:nth-child(4) {
-    left: 88%;
-    top: 77%;
-    animation-delay: .8s;
-}
-
-.stars i:nth-child(5) {
-    left: 50%;
-    top: 12%;
-    animation-delay: 1.8s;
-}
-
-.stars i:nth-child(6) {
-    left: 67%;
-    top: 68%;
-    animation-delay: 2.6s;
-}
-
-
-/* =====================================
-   FLOOR GLOW
-===================================== */
-
-.floor-glow {
-    position: absolute;
-
-    left: 50%;
-
-    bottom: 10%;
-
-    width: 34%;
-
-    height: 1px;
-
-    transform: translateX(-50%);
-
-    background: rgba(255,255,255,.08);
-
-    filter: blur(5px);
-}
-
-
-/* =====================================
-   REPLAY BUTTON
-===================================== */
-
-.replay {
-    position: absolute;
-
-    z-index: 20;
-
-    right: 12px;
-
-    bottom: 10px;
-
-    padding: 6px 12px;
-
-    border: 1px solid rgba(255,255,255,.24);
-
-    border-radius: 20px;
-
-    background: rgba(255,255,255,.06);
-
-    color: rgba(255,255,255,.8);
-
-    font-size: 10px;
-
-    cursor: pointer;
-}
-
-.replay:hover {
-    background: rgba(255,255,255,.15);
-}
-
-
-/* =====================================
-   KEYFRAME ANIMATIONS
-===================================== */
-
-@keyframes card-appear {
-
-    from {
-        opacity: 0;
-        transform: scale(.985);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-
-}
-
-@keyframes greeting-in {
-
-    from {
-        opacity: 0;
-        transform: translate(-50%, 14px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translate(-50%, 0);
-    }
-
-}
-
-@keyframes cake-bob {
-
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-5px);
-    }
-
-}
-
-@keyframes flame-flicker {
-
-    from {
-        transform: rotate(-7deg) scale(.92, 1.04);
-    }
-
-    to {
-        transform: rotate(8deg) scale(1.08, .94);
-    }
-
-}
-
-@keyframes flame-core {
-
-    from {
-        opacity: .75;
-    }
-
-    to {
-        opacity: 1;
-    }
-
+    animation: twinkle 2s infinite alternate;
 }
 
 @keyframes twinkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
 
-    0%, 100% {
+.birthday-content {
+    position: absolute;
+    top: 22%;
+    width: 100%;
+    text-align: center;
+    z-index: 2;
+    animation: appear 2s ease forwards;
+}
+
+@keyframes appear {
+    from {
         opacity: 0;
-        transform: scale(.5);
+        transform: translateY(30px);
     }
-
-    45%, 60% {
-        opacity: .8;
-        transform: scale(1.5);
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
-
 }
 
-
-/* =====================================
-   MOBILE RESPONSIVE
-===================================== */
-
-@media (max-width: 520px) {
-
-    body {
-        padding: 10px;
-    }
-
-    .birthday-card {
-        min-height: 270px;
-
-        border-width: 2px;
-
-        border-radius: 9px;
-    }
-
-    .greeting {
-        top: 27%;
-
-        width: 58%;
-    }
-
-    .balloon .string {
-        height: 28px;
-    }
-
+h1 {
+    margin-top: 25px;
+    color: #ffd5f0;
+    font-size: clamp(28px, 8vw, 42px);
+    text-shadow: 0 0 15px #ff65bd;
 }
 
+h2 {
+    margin-top: 10px;
+    color: #ffe49b;
+    font-size: 32px;
+    text-shadow: 0 0 15px #ffc857;
+}
 
-/* =====================================
-   REDUCED MOTION
-===================================== */
+.birthday-content p {
+    margin: 15px auto;
+    max-width: 85%;
+    color: #e8dafa;
+    font-size: 14px;
+    line-height: 1.6;
+}
 
-@media (prefers-reduced-motion: reduce) {
+.sparkle {
+    margin-top: 15px;
+    font-size: 25px;
+}
 
-    .greeting,
-    .cake-wrap,
-    .flame,
-    .flame-core,
-    .stars i {
-        animation: none !important;
+/* CAKE */
+
+.cake {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    margin: 0 auto;
+}
+
+.cake-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 5px;
+    width: 120px;
+    height: 42px;
+    background: #e77dba;
+    border-radius: 8px 8px 15px 15px;
+    box-shadow: inset 0 -8px rgba(0,0,0,0.12);
+}
+
+.cake-middle {
+    position: absolute;
+    bottom: 38px;
+    left: 13px;
+    width: 104px;
+    height: 32px;
+    background: #ffb4d8;
+    border-radius: 7px;
+}
+
+.cake-top {
+    position: absolute;
+    bottom: 65px;
+    left: 20px;
+    width: 90px;
+    height: 20px;
+    background: #fff0f7;
+    border-radius: 50%;
+}
+
+.icing {
+    position: absolute;
+    bottom: 60px;
+    left: 20px;
+    width: 90px;
+    height: 12px;
+    background: #fff0f7;
+    border-radius: 10px;
+}
+
+.candle {
+    position: absolute;
+    bottom: 82px;
+    left: 62px;
+    width: 8px;
+    height: 27px;
+    background: #ffe58a;
+    z-index: 2;
+}
+
+.flame {
+    position: absolute;
+    top: -16px;
+    left: -3px;
+    width: 14px;
+    height: 19px;
+    background: #ff9d35;
+    border-radius: 50% 50% 50% 50%;
+    box-shadow: 0 0 15px #ffae42;
+    animation: flame 0.5s infinite alternate;
+}
+
+@keyframes flame {
+    from {
+        transform: scale(0.9) rotate(-5deg);
     }
+    to {
+        transform: scale(1.1) rotate(5deg);
+    }
+}
 
-   #musicButton {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 999999;
+/* BALLOONS */
 
-    pointer-events: auto;
+.balloon-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -90px;
+    width: var(--size);
+    height: calc(var(--size) * 1.25);
+    border-radius: 50% 50% 45% 45%;
+    background: var(--balloon-color);
+    box-shadow:
+        inset -7px -7px 12px rgba(0,0,0,0.15),
+        inset 5px 5px 10px rgba(255,255,255,0.3),
+        0 0 12px rgba(255,255,255,0.15);
     cursor: pointer;
+    pointer-events: auto;
+    animation: balloon-rise var(--duration) linear forwards;
+    transform: translateX(0);
+}
 
-    padding: 12px 20px;
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 9px solid var(--balloon-color);
+}
+
+.balloon-string {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 1px;
+    height: 55px;
+    background: rgba(255,255,255,0.6);
+}
+
+@keyframes balloon-rise {
+    from {
+        transform: translate3d(0, 0, 0) rotate(-5deg);
+    }
+    50% {
+        transform: translate3d(var(--drift), -50vh, 0) rotate(5deg);
+    }
+    to {
+        transform: translate3d(0, -120vh, 0) rotate(-5deg);
+    }
+}
+
+.balloon.popping {
+    animation: balloon-pop 0.25s ease-out forwards !important;
+    pointer-events: none;
+}
+
+@keyframes balloon-pop {
+    to {
+        opacity: 0;
+        transform: scale(1.8);
+    }
+}
+
+.particle {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particle-burst 0.6s ease-out forwards;
+}
+
+@keyframes particle-burst {
+    to {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(0);
+    }
+}
+
+.floor-glow {
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    width: 80%;
+    height: 25px;
+    border-radius: 50%;
+    background: #c17bff;
+    filter: blur(30px);
+    opacity: 0.5;
+}
+
+.controls {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    z-index: 20;
+    padding: 0 10px;
+}
+
+.controls button {
+    padding: 11px 17px;
     border: none;
     border-radius: 30px;
-
-    background: #ff69b4;
     color: white;
-
-    font-size: 14px;
+    background: #b54dcb;
+    font-size: 13px;
     font-weight: bold;
-   }
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    pointer-events: auto;
+}
 
+.controls button:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 400px) {
+    .birthday-card {
+        border-radius: 0;
+    }
+
+    .birthday-content {
+        top: 20%;
+    }
+
+    .controls button {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .birthday-content,
+    .flame,
+    .star {
+        animation-duration: 0.01ms;
+    }
 }
